@@ -432,6 +432,8 @@
     let lastUpdate = 0;
     
     function animate(timestamp) {
+      if (!isPlaying) return;
+      
       if (timestamp - lastUpdate >= config.updateInterval) {
         generateSpectrumData();
         lastUpdate = timestamp;
@@ -446,6 +448,11 @@
     isPlaying = !isPlaying;
     if (isPlaying) {
       startAnimation();
+    } else {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
     }
   }
 </script>
